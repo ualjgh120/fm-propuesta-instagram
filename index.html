@@ -4,61 +4,94 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Propuesta: primera publicación de Instagram</title>
+<title>Propuesta: primeras publicaciones de Instagram</title>
 <style>
   :root { --azul:#2A5183; --oscuro:#16304F; --tinta:#1d2733; --gris:#6b7480; --linea:#dbdbdb; }
   * { box-sizing:border-box; }
   body { margin:0; font:16px/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif; color:var(--tinta); background:#eef1f5; }
-  .pagina { max-width:1100px; margin:0 auto; padding:32px 24px; display:flex; gap:40px; align-items:flex-start; flex-wrap:wrap; }
-  .movil { width:390px; background:#fff; border:1px solid var(--linea); border-radius:28px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.08); }
+  header { background:var(--oscuro); color:#fff; padding:26px 0; }
+  .ancho { max-width:1100px; margin:0 auto; padding:0 24px; }
+  header h1 { margin:0 0 4px; font-size:26px; }
+  header p { margin:0; color:#dbe5f3; }
+  .pestanas { display:flex; gap:8px; margin:24px 0 0; flex-wrap:wrap; }
+  .pestanas button { font:inherit; font-size:15px; padding:9px 16px; border:1px solid var(--azul); background:#fff; color:var(--azul); border-radius:8px; cursor:pointer; }
+  .pestanas button.activa { background:var(--azul); color:#fff; }
+  .post { display:none; gap:40px; align-items:flex-start; flex-wrap:wrap; padding:24px 0 40px; }
+  .post.activo { display:flex; }
+  .movil { width:390px; max-width:100%; background:#fff; border:1px solid var(--linea); border-radius:28px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.08); }
   .cab { display:flex; align-items:center; gap:10px; padding:12px 14px; }
   .cab img { width:34px; height:34px; border-radius:50%; }
   .cab b { font-size:14px; display:block; }
   .cab span { font-size:12px; color:var(--gris); }
   .carrusel { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
   .carrusel::-webkit-scrollbar { display:none; }
-  .carrusel img { width:390px; flex:0 0 390px; scroll-snap-align:start; display:block; }
+  .carrusel img, .unica { width:100%; flex:0 0 100%; scroll-snap-align:start; display:block; }
   .puntos { display:flex; justify-content:center; gap:5px; padding:10px 0 4px; }
   .puntos i { width:6px; height:6px; border-radius:50%; background:#c7c7c7; }
   .puntos i.on { background:#0095f6; }
-  .texto { padding:6px 14px 18px; font-size:14px; white-space:pre-wrap; }
-  .texto b { font-weight:600; }
-  .lateral { flex:1; min-width:320px; }
-  h1 { font-size:26px; margin:0 0 6px; color:var(--oscuro); }
-  h2 { font-size:19px; color:var(--azul); margin:28px 0 8px; }
-  .estado { background:#fff6e0; padding:12px 16px; margin:14px 0; }
+  .texto { padding:8px 14px 18px; font-size:14px; white-space:pre-wrap; }
+  .lateral { flex:1; min-width:300px; }
+  h2 { font-size:21px; color:var(--oscuro); margin:0 0 6px; }
+  h3 { font-size:17px; color:var(--azul); margin:24px 0 8px; }
   pre { background:#fff; padding:14px 16px; font:15px/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif; white-space:pre-wrap; margin:6px 0 8px; border:1px solid var(--linea); }
-  button { font:inherit; font-size:14px; padding:6px 14px; border:1px solid var(--azul); color:var(--azul); background:#fff; border-radius:6px; cursor:pointer; }
-  button.ok { background:var(--azul); color:#fff; }
-  ol li { margin:6px 0; }
+  .copiar { font:inherit; font-size:14px; padding:6px 14px; border:1px solid var(--azul); color:var(--azul); background:#fff; border-radius:6px; cursor:pointer; }
+  .copiar.ok { background:var(--azul); color:#fff; }
   .nota { color:var(--gris); font-size:14px; }
 </style>
 </head>
 <body>
-<div class="pagina">
+<header><div class="ancho">
+  <h1>Propuesta: primeras publicaciones de Instagram</h1>
+  <p>@floresmontoya_asesores. Borradores pendientes del visto bueno del despacho; todavía no se ha publicado nada.</p>
+</div></header>
 
-  <div class="movil">
-    <div class="cab">
-      <img src="img/perfil.jpg" alt="">
-      <div><b>floresmontoya_asesores</b><span>Garrucha</span></div>
-    </div>
-    <div class="carrusel" id="car">
-      <img src="img/1.jpg" alt="Imagen 1">
-      <img src="img/2.jpg" alt="Imagen 2">
-      <img src="img/3.jpg" alt="Imagen 3">
-      <img src="img/4.jpg" alt="Imagen 4">
-    </div>
-    <div class="puntos" id="puntos"><i class="on"></i><i></i><i></i><i></i></div>
-    <div class="texto"><b>floresmontoya_asesores</b> <span id="vista"></span></div>
+<main class="ancho">
+  <div class="pestanas">
+    <button class="activa" data-p="p1">1.ª publicación: bienvenida</button>
+    <button data-p="p2">2.ª publicación: presentación</button>
   </div>
 
-  <div class="lateral">
-    <h1>Propuesta: primera publicación de Instagram</h1>
-    <p class="nota">Así se verá en el móvil. Desliza las imágenes de la izquierda con el ratón o el panel táctil.</p>
-    <div class="estado"><b>Estado: borrador, pendiente del visto bueno del despacho.</b> No está publicado.</div>
+  <section class="post activo" id="p1">
+    <div class="movil">
+      <div class="cab"><img src="img/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
+      <img class="unica" src="img/bienvenida.jpg" alt="Logo de Flores Montoya con el texto Bienvenidos">
+      <div class="texto" data-de="t1"></div>
+    </div>
+    <div class="lateral">
+      <h2>1.ª publicación: bienvenida</h2>
+      <p class="nota">Una sola imagen con el logo, como hacen los despachos al estrenar perfil. Es la que abre la cuadrícula del perfil.</p>
+      <h3>Texto</h3>
+<pre id="t1">Bienvenidos al Instagram de Flores Montoya Asesores y Abogados.
 
-    <h2>Texto de la publicación</h2>
-<pre id="caption">Somos Flores Montoya, asesores y abogados en Garrucha desde hace más de 25 años. Ayudamos a autónomos, empresas y familias del Levante almeriense con lo fiscal, lo laboral, las transferencias y trámites de la DGT, las herencias, las compraventas y las subvenciones.
+Desde nuestro despacho de Garrucha acompañamos a autónomos, empresas y familias del Levante almeriense con la asesoría fiscal y laboral, las herencias, las compraventas, las subvenciones y los trámites de la DGT.
+
+Estrenamos este perfil para estar un poco más cerca de vosotros. Gracias por seguirnos.
+
+📍 C/ Valdivia 2, Garrucha
+📞 644 32 14 69
+
+#Garrucha #Almeria #LevanteAlmeriense #AsesoriaAlmeria #AbogadosAlmeria #Asesoria #Abogados</pre>
+      <button class="copiar" data-from="t1">Copiar texto</button>
+    </div>
+  </section>
+
+  <section class="post" id="p2">
+    <div class="movil">
+      <div class="cab"><img src="img/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
+      <div class="carrusel" id="car">
+        <img src="img/1.jpg" alt="Somos Flores Montoya">
+        <img src="img/2.jpg" alt="En qué te ayudamos">
+        <img src="img/3.jpg" alt="Qué vas a ver en esta cuenta">
+        <img src="img/4.jpg" alt="Síguenos y no se te pasa ningún plazo">
+      </div>
+      <div class="puntos" id="puntos"><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="texto" data-de="t2"></div>
+    </div>
+    <div class="lateral">
+      <h2>2.ª publicación: presentación</h2>
+      <p class="nota">Carrusel de 4 imágenes. Se desliza con el dedo, el ratón o el panel táctil.</p>
+      <h3>Texto</h3>
+<pre id="t2">Somos Flores Montoya, asesores y abogados en Garrucha desde hace más de 25 años. Ayudamos a autónomos, empresas y familias del Levante almeriense con lo fiscal, lo laboral, las transferencias y trámites de la DGT, las herencias, las compraventas y las subvenciones.
 
 Por aquí iremos compartiendo información útil y novedades del despacho.
 
@@ -66,29 +99,29 @@ Por aquí iremos compartiendo información útil y novedades del despacho.
 📍 C/ Valdivia 2, Garrucha
 
 #Garrucha #Vera #Mojacar #LevanteAlmeriense #Almeria #Asesoria #Abogados #Autonomos #TramitesDGT</pre>
-    <button data-from="caption">Copiar texto</button>
-
-    <h2>Puntos a confirmar</h2>
-    <ol>
-      <li>Que el despacho dé el visto bueno a las 4 imágenes y al texto.</li>
-      <li>Confirmar «más de 25 años» (imagen 1 y texto) y «+1.000 clientes» (imagen 1).</li>
-      <li>Perfil completo: foto, biografía, dirección y botón de llamar.</li>
-    </ol>
-
+      <button class="copiar" data-from="t2">Copiar texto</button>
+      <h3>Puntos a confirmar</h3>
+      <ol>
+        <li>«Más de 25 años» (imagen 1 y texto).</li>
+        <li>«+1.000 clientes» (imagen 1).</li>
+      </ol>
     </div>
-</div>
+  </section>
+</main>
 <script>
-  const t = document.getElementById('caption').innerText;
-  document.getElementById('vista').textContent = t;
+  document.querySelectorAll('[data-de]').forEach(d => d.textContent = document.getElementById(d.dataset.de).innerText);
+  document.querySelectorAll('.pestanas button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.pestanas button').forEach(x => x.classList.toggle('activa', x === b));
+    document.querySelectorAll('.post').forEach(s => s.classList.toggle('activo', s.id === b.dataset.p));
+  }));
   const car = document.getElementById('car'), ps = document.querySelectorAll('#puntos i');
-  car.addEventListener('scroll', () => { const i = Math.round(car.scrollLeft / 390); ps.forEach((p, k) => p.classList.toggle('on', k === i)); });
-  document.addEventListener('click', e => {
-    const b = e.target; if (b.tagName !== 'BUTTON') return;
+  car.addEventListener('scroll', () => { const i = Math.round(car.scrollLeft / car.clientWidth); ps.forEach((p, k) => p.classList.toggle('on', k === i)); });
+  document.querySelectorAll('.copiar').forEach(b => b.addEventListener('click', () => {
     navigator.clipboard.writeText(document.getElementById(b.dataset.from).innerText).then(() => {
       const o = b.textContent; b.textContent = 'Copiado'; b.classList.add('ok');
       setTimeout(() => { b.textContent = o; b.classList.remove('ok'); }, 1400);
     });
-  });
+  }));
 </script>
 </body>
 </html>
