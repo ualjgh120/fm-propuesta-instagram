@@ -1,0 +1,1 @@
+Carrusel: subir imagen_1 a imagen_4 en ese orden. Fijarlo arriba.
