@@ -5,7 +5,7 @@ Vamos por partes (cifras inventadas para explicar la idea):
 ➖ Gastos del bar: género, sueldos, alquiler, luz... 70.000 €.
 ✅ Beneficio: 30.000 €.
 
-El IRPF se paga sobre esos 30.000 €, no sobre los 100.000 €. Y el IVA no es del bar: lo pagan los clientes y el bar lo ingresa a Hacienda.
+El IRPF se calcula sobre esos 30.000 € de beneficio. Y el IVA no es del bar: lo pagan los clientes y el bar lo ingresa a Hacienda.
 
 ¿Tienes un negocio y quieres saber cuánto te queda de verdad? Escríbenos “BAR” o llama al 644 32 14 69.
 
