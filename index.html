@@ -4,64 +4,209 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Propuesta: primeras publicaciones de Instagram</title>
+<title>Así quedaría el Instagram de Flores Montoya</title>
 <style>
-  :root { --azul:#2A5183; --oscuro:#16304F; --tinta:#1d2733; --gris:#6b7480; --linea:#dbdbdb; }
+  :root { --azul:#2A5183; --oscuro:#16304F; --tinta:#111; --gris:#737373; --linea:#dbdbdb; --enlace:#00376b; }
   * { box-sizing:border-box; }
-  body { margin:0; font:16px/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif; color:var(--tinta); background:#eef1f5; }
-  header { background:var(--oscuro); color:#fff; padding:26px 0; }
-  .ancho { max-width:1100px; margin:0 auto; padding:0 24px; }
-  header h1 { margin:0 0 4px; font-size:26px; }
-  header p { margin:0; color:#dbe5f3; }
-  .pestanas { display:flex; gap:8px; margin:24px 0 0; flex-wrap:wrap; }
-  .pestanas button { font:inherit; font-size:15px; padding:9px 16px; border:1px solid var(--azul); background:#fff; color:var(--azul); border-radius:8px; cursor:pointer; }
-  .pestanas button.activa { background:var(--azul); color:#fff; }
-  .post { display:none; gap:40px; align-items:flex-start; flex-wrap:wrap; padding:24px 0 40px; }
-  .post.activo { display:flex; }
-  .movil { width:390px; max-width:100%; background:#fff; border:1px solid var(--linea); border-radius:28px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.08); }
-  .cab { display:flex; align-items:center; gap:10px; padding:12px 14px; }
-  .cab img { width:34px; height:34px; border-radius:50%; }
-  .cab b { font-size:14px; display:block; }
-  .cab span { font-size:12px; color:var(--gris); }
-  .carrusel { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
-  .carrusel::-webkit-scrollbar { display:none; }
-  .carrusel img, .unica { width:100%; flex:0 0 100%; scroll-snap-align:start; display:block; }
-  .puntos { display:flex; justify-content:center; gap:5px; padding:10px 0 4px; }
+  body { margin:0; font:15px/1.45 -apple-system, "Helvetica Neue", Arial, sans-serif; color:var(--tinta); background:#eef1f5; }
+  .pagina { max-width:1120px; margin:0 auto; padding:28px 20px 50px; display:flex; gap:40px; align-items:flex-start; flex-wrap:wrap; }
+  .lado { flex:1; min-width:300px; }
+  .lado h1 { font-size:24px; color:var(--oscuro); margin:0 0 6px; }
+  .lado p { color:#4b5563; margin:0 0 12px; }
+  .lado h2 { font-size:17px; color:var(--azul); margin:24px 0 8px; }
+  .versiones { display:flex; gap:10px; flex-wrap:wrap; }
+  .versiones button { border:2px solid transparent; padding:0; background:none; cursor:pointer; border-radius:8px; overflow:hidden; width:96px; text-align:center; font:inherit; font-size:13px; color:#333; }
+  .versiones button img { width:96px; height:120px; object-fit:cover; display:block; }
+  .versiones button span { display:block; padding:4px 0; background:#fff; }
+  .versiones button.activa { border-color:var(--azul); }
+  .estado { background:#fff6e0; padding:10px 14px; margin:12px 0; font-size:14px; }
+  pre { background:#fff; padding:12px 14px; font:14px/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif; white-space:pre-wrap; border:1px solid var(--linea); margin:6px 0 8px; }
+  .copiar { font:inherit; font-size:13px; padding:5px 12px; border:1px solid var(--azul); color:var(--azul); background:#fff; border-radius:6px; cursor:pointer; }
+  .copiar.ok { background:var(--azul); color:#fff; }
+
+  .movil { width:390px; max-width:100%; background:#fff; border:10px solid #1b1b1b; border-radius:44px; overflow:hidden; box-shadow:0 18px 40px rgba(0,0,0,.18); position:relative; }
+  .barra { display:flex; justify-content:center; font-weight:700; font-size:16px; padding:14px 0 8px; }
+  .cabecera { display:flex; align-items:center; gap:22px; padding:6px 16px 10px; }
+  .cabecera img { width:86px; height:86px; border-radius:50%; }
+  .cifras { display:flex; gap:18px; text-align:center; }
+  .cifras b { display:block; font-size:16px; }
+  .cifras span { font-size:13px; }
+  .bio { padding:0 16px; font-size:14px; }
+  .bio .cat { color:var(--gris); }
+  .bio .dir, .bio .web { color:var(--enlace); }
+  .botones { display:flex; gap:6px; padding:12px 16px; }
+  .botones div { flex:1; text-align:center; background:#efefef; border-radius:8px; padding:7px 0; font-weight:600; font-size:13px; }
+  .botones div.seguir { background:#0074d9; color:#fff; }
+  .destacadas { display:flex; gap:14px; padding:4px 16px 12px; }
+  .destacadas div { text-align:center; font-size:11px; }
+  .destacadas i { display:block; width:58px; height:58px; border-radius:50%; border:1px solid var(--linea); background:var(--oscuro) center/60% no-repeat; margin-bottom:4px; }
+  .pestanas { display:flex; border-top:1px solid var(--linea); }
+  .pestanas div { flex:1; text-align:center; padding:9px 0; font-size:12px; color:var(--gris); }
+  .pestanas div.on { color:#000; border-top:1px solid #000; margin-top:-1px; }
+  .rejilla { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+  .rejilla div { aspect-ratio:3/4; background:#f2f2f2; position:relative; cursor:pointer; overflow:hidden; }
+  .rejilla img { width:100%; height:100%; object-fit:cover; display:block; }
+  .rejilla .multi::after { content:""; position:absolute; top:7px; right:7px; width:14px; height:14px; border:2px solid #fff; border-radius:3px; box-shadow:3px -3px 0 -1px rgba(255,255,255,.9); }
+  .rejilla .vacio { cursor:default; }
+  .rejilla .reel::after { content:""; position:absolute; top:8px; right:8px; border-style:solid; border-width:8px 0 8px 13px; border-color:transparent transparent transparent #fff; filter:drop-shadow(0 0 2px rgba(0,0,0,.5)); }
+  .modal video { width:100%; display:block; background:#000; }
+  .historias { display:flex; gap:12px; flex-wrap:wrap; }
+  .historias a { display:block; width:150px; }
+  .historias img { width:150px; border-radius:8px; display:block; box-shadow:0 4px 14px rgba(0,0,0,.15); }
+  .historias span { display:block; font-size:13px; color:#3f4652; margin-top:4px; }
+  .nota-fuente { font-size:13px; color:#3f4652; }
+
+  .modal { display:none; position:absolute; inset:0; background:#fff; z-index:5; overflow-y:auto; }
+  .modal.abierto { display:block; }
+  .modal .top { display:flex; align-items:center; gap:10px; padding:12px 14px; border-bottom:1px solid #f0f0f0; }
+  .modal .top button { border:none; background:none; font-size:15px; color:var(--azul); cursor:pointer; padding:0; }
+  .modal .cab { display:flex; align-items:center; gap:10px; padding:10px 14px; }
+  .modal .cab img { width:32px; height:32px; border-radius:50%; }
+  .modal .cab b { font-size:13px; display:block; }
+  .modal .cab span { font-size:11px; color:var(--gris); }
+  .car { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
+  .car::-webkit-scrollbar { display:none; }
+  .car img { width:100%; flex:0 0 100%; scroll-snap-align:start; display:block; }
+  .puntos { display:flex; justify-content:center; gap:5px; padding:9px 0 2px; }
   .puntos i { width:6px; height:6px; border-radius:50%; background:#c7c7c7; }
   .puntos i.on { background:#0095f6; }
-  .texto { padding:8px 14px 18px; font-size:14px; white-space:pre-wrap; }
-  .lateral { flex:1; min-width:300px; }
-  h2 { font-size:21px; color:var(--oscuro); margin:0 0 6px; }
-  h3 { font-size:17px; color:var(--azul); margin:24px 0 8px; }
-  pre { background:#fff; padding:14px 16px; font:15px/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif; white-space:pre-wrap; margin:6px 0 8px; border:1px solid var(--linea); }
-  .copiar { font:inherit; font-size:14px; padding:6px 14px; border:1px solid var(--azul); color:var(--azul); background:#fff; border-radius:6px; cursor:pointer; }
-  .copiar.ok { background:var(--azul); color:#fff; }
-  .nota { color:var(--gris); font-size:14px; }
+  .pie { padding:6px 14px 20px; font-size:14px; white-space:pre-wrap; }
+  .visor { display:none; position:fixed; inset:0; background:rgba(10,20,35,.88); z-index:50; align-items:center; justify-content:center; flex-direction:column; gap:14px; padding:20px; }
+  .visor.abierto { display:flex; }
+  .visor img { max-height:82vh; max-width:92vw; box-shadow:0 20px 50px rgba(0,0,0,.5); }
+  .visor .barra-visor { display:flex; gap:10px; align-items:center; color:#fff; font-size:15px; }
+  .visor button { font:inherit; font-size:14px; padding:7px 14px; border-radius:8px; border:1px solid #fff; background:transparent; color:#fff; cursor:pointer; }
+  .visor button.prin { background:#fff; color:#16304F; }
+  pre.editable { cursor:text; }
+  pre.editable:focus { outline:2px solid #2A5183; outline-offset:2px; background:#fff; }
+  .aviso-editar { background:#e8f0fb; padding:10px 14px; font-size:14px; margin:10px 0 0; }
 </style>
 </head>
 <body>
-<header><div class="ancho">
-  <h1>Propuesta: primeras publicaciones de Instagram</h1>
-  <p>@floresmontoya_asesores. Borradores pendientes del visto bueno del despacho; todavía no se ha publicado nada.</p>
-</div></header>
+<div class="pagina">
 
-<main class="ancho">
-  <div class="pestanas">
-    <button class="activa" data-p="p1">1.ª publicación: bienvenida</button>
-    <button data-p="p2">2.ª publicación: presentación</button>
+  <div class="movil" id="movil">
+    <div class="barra">floresmontoya_asesores</div>
+    <div class="cabecera">
+      <img src="img/perfil.jpg" alt="">
+      <div class="cifras">
+        <div><b>8</b><span>publicaciones</span></div>
+        <div><b>0</b><span>seguidores</span></div>
+        <div><b>0</b><span>seguidos</span></div>
+      </div>
+    </div>
+    <div class="bio">
+      <b>Flores Montoya Asesores y Abogados</b><br>
+      <span class="cat">Asesoría</span><br>
+      ⚖️ Asesores y abogados en Garrucha<br>
+      📊 Fiscal, laboral y subvenciones<br>
+      🏠 Herencias y compraventas<br>
+      🚗 Transferencias y trámites DGT<br>
+      <span class="dir">Calle Valdivia, 2, Garrucha, Spain 04630</span><br>
+      <span class="web">🔗 floresmontoya.es y 1 más</span>
+    </div>
+    <div class="botones"><div class="seguir">Seguir</div><div>Mensaje</div><div>Llamar</div></div>
+    <div class="pestanas"><div class="on">Publicaciones</div><div>Reels</div><div>Etiquetas</div></div>
+    <div class="rejilla">
+      <div class="multi" data-post="p8"><img src="img/p8_1.jpg" alt=""></div>
+      <div class="reel" data-post="p7"><img src="img/p7_portada.jpg" alt=""></div>
+      <div class="multi" data-post="p6"><img src="img/p6_1.jpg" alt=""></div>
+      <div class="multi" data-post="p5"><img src="img/p5_1.jpg" alt=""></div>
+      <div class="reel" data-post="p4"><img src="img/p4_portada.jpg" alt=""></div>
+      <div class="multi" data-post="p3"><img src="img/p3_1.jpg" alt=""></div>
+      <div class="multi" data-post="p2"><img src="img/1.jpg" alt=""></div>
+      <div data-post="p1"><img id="miniatura1" src="img/bienvenida_f.jpg" alt=""></div>
+      <div class="vacio"></div>
+    </div>
+
+    <div class="modal" id="m8">
+      <div class="top"><button data-cerrar>Volver</button><b>Publicaciones</b></div>
+      <div class="cab"><img src="img/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
+      <div class="car" id="car8"><img src="img/p8_1.jpg" alt=""><img src="img/p8_2.jpg" alt=""><img src="img/p8_3.jpg" alt=""><img src="img/p8_4.jpg" alt=""></div>
+      <div class="puntos" id="puntos8"><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t8"></span></div>
+    </div>
+    <div class="modal" id="m7">
+      <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
+      <div class="cab"><img src="img/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
+      <video id="video7" src="img/p7_reel.mp4" poster="img/p7_portada_alta.jpg" muted loop playsinline controls preload="metadata"></video>
+      <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t7"></span></div>
+    </div>
+    <div class="modal" id="m6">
+      <div class="top"><button data-cerrar>Volver</button><b>Publicaciones</b></div>
+      <div class="cab"><img src="img/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
+      <div class="car" id="car6"><img src="img/p6_1.jpg" alt=""><img src="img/p6_2.jpg" alt=""><img src="img/p6_3.jpg" alt=""><img src="img/p6_4.jpg" alt=""></div>
+      <div class="puntos" id="puntos6"><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t6"></span></div>
+    </div>
+    <div class="modal" id="m5">
+      <div class="top"><button data-cerrar>Volver</button><b>Publicaciones</b></div>
+      <div class="cab"><img src="img/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
+      <div class="car" id="car5"><img src="img/p5_1.jpg" alt=""><img src="img/p5_2.jpg" alt=""><img src="img/p5_3.jpg" alt=""><img src="img/p5_4.jpg" alt=""></div>
+      <div class="puntos" id="puntos5"><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t5"></span></div>
+    </div>
+    <div class="modal" id="m4">
+      <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
+      <div class="cab"><img src="img/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
+      <video id="video4" src="img/p4_reel.mp4" poster="img/p4_portada_alta.jpg" muted loop playsinline controls preload="metadata"></video>
+      <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t4"></span></div>
+    </div>
+    <div class="modal" id="m1">
+      <div class="top"><button data-cerrar>Volver</button><b>Publicaciones</b></div>
+      <div class="cab"><img src="img/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
+      <img id="grande1" src="img/bienvenida_f.jpg" alt="" style="width:100%;display:block">
+      <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t1"></span></div>
+    </div>
+    <div class="modal" id="m2">
+      <div class="top"><button data-cerrar>Volver</button><b>Publicaciones</b></div>
+      <div class="cab"><img src="img/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
+      <div class="car" id="car"><img src="img/1.jpg" alt=""><img src="img/2.jpg" alt=""><img src="img/3.jpg" alt=""><img src="img/4.jpg" alt=""></div>
+      <div class="puntos" id="puntos"><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t2"></span></div>
+    </div>
+    <div class="modal" id="m3">
+      <div class="top"><button data-cerrar>Volver</button><b>Publicaciones</b></div>
+      <div class="cab"><img src="img/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
+      <div class="car" id="car3"><img src="img/p3_1.jpg" alt=""><img src="img/p3_2.jpg" alt=""><img src="img/p3_3.jpg" alt=""><img src="img/p3_4.jpg" alt=""></div>
+      <div class="puntos" id="puntos3"><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t3"></span></div>
+    </div>
   </div>
 
-  <section class="post activo" id="p1">
-    <div class="movil">
-      <div class="cab"><img src="img/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <img class="unica" src="img/bienvenida.jpg" alt="Logo de Flores Montoya con el texto Bienvenidos">
-      <div class="texto" data-de="t1"></div>
+  <div class="lado">
+    <h1>Así quedaría el Instagram</h1>
+    <p>Vista del perfil con las ocho primeras publicaciones (carruseles de 4 imágenes como máximo) y las historias. Pulsa cada miniatura para abrirla; el carrusel se desliza.</p>
+    <p class="enlaces-doc" style="margin:0 0 10px"><a href="calendario.html" style="color:#2A5183;font-weight:600">Calendario de publicaciones</a> &nbsp;|&nbsp; <a href="inspiracion.html" style="color:#2A5183;font-weight:600">Inspiración y temas</a></p>
+    <div class="estado">Borradores pendientes del visto bueno del despacho. Todavía no se ha publicado nada.</div>
+    <div class="aviso-editar"><b>Los textos se pueden cambiar:</b> haz clic dentro de cualquier texto y escribe. El móvil se actualiza al momento y los cambios se guardan en este navegador. <button class="copiar" id="descargar">Descargar todos los textos</button></div>
+
+    <h2>Calendario propuesto (revisado el 22-12-2026)</h2>
+    <p>Ordenado según las novedades que acaban de salir en el BOE y los plazos de Hacienda de enero.</p>
+<pre style="white-space:pre-wrap">Miércoles 23-12  Estreno: bienvenida, presentación y coche (se fijan arriba) + historia del estreno
+Jueves 24-12     Historias “Verifactu se retrasa a 2028”
+Martes 29-12     Carrusel “Tu cuota de autónomo en 2027”
+Miércoles 30-12  Reel “Salario mínimo 2027”
+Jueves 31-12     Historia “Feliz 2027”
+Jueves 7-01      Reel “¿Autónomo o SL?”
+Martes 12-01     Carrusel “Lo que toca presentar en enero”
+Lunes 18-01      Historia recordatorio del 111 y el 115
+Abril            Test y carrusel de la renta (la campaña abre el 6 de abril)</pre>
+    <p class="nota-fuente">El calendario completo hasta junio, con horas y el ritmo de cada semana, está en <a href="calendario.html">Calendario de publicaciones</a>.</p>
+
+    <h2>1.ª publicación: elige la imagen de bienvenida</h2>
+    <p>Pulsa una para verla en grande; desde ahí puedes pasar a la siguiente o verla en el perfil.</p>
+    <div class="versiones">
+      <button data-v="f" class="activa"><img src="img/bienvenida_f.jpg" alt=""><span>A. Fondo del logo</span></button>
+      <button data-v="e"><img src="img/bienvenida_e.jpg" alt=""><span>B. Aro blanco</span></button>
+      <button data-v="a"><img src="img/bienvenida_a.jpg" alt=""><span>C. Aro amarillo</span></button>
+      <button data-v="d"><img src="img/bienvenida_d.jpg" alt=""><span>D. Sin aro</span></button>
+      <button data-v="b"><img src="img/bienvenida_b.jpg" alt=""><span>E. Con mar</span></button>
+      <button data-v="c"><img src="img/bienvenida_c.jpg" alt=""><span>F. Tipográfica</span></button>
     </div>
-    <div class="lateral">
-      <h2>1.ª publicación: bienvenida</h2>
-      <p class="nota">Una sola imagen con el logo, como hacen los despachos al estrenar perfil. Es la que abre la cuadrícula del perfil.</p>
-      <h3>Texto</h3>
-<pre id="t1">Bienvenidos al Instagram de Flores Montoya Asesores y Abogados.
+
+    <h2>Texto de la 1.ª publicación</h2>
+<pre id="t1" class="editable" contenteditable="plaintext-only" spellcheck="true">Bienvenidos al Instagram de Flores Montoya Asesores y Abogados.
 
 Desde nuestro despacho de Garrucha acompañamos a autónomos, empresas y familias del Levante almeriense con la asesoría fiscal y laboral, las herencias, las compraventas, las subvenciones y los trámites de la DGT.
 
@@ -71,27 +216,10 @@ Estrenamos este perfil para estar un poco más cerca de vosotros. Gracias por se
 📞 644 32 14 69
 
 #Garrucha #Almeria #LevanteAlmeriense #AsesoriaAlmeria #AbogadosAlmeria #Asesoria #Abogados</pre>
-      <button class="copiar" data-from="t1">Copiar texto</button>
-    </div>
-  </section>
+    <button class="copiar" data-from="t1">Copiar texto</button> <button class="copiar" data-restaurar="t1">Volver al original</button>
 
-  <section class="post" id="p2">
-    <div class="movil">
-      <div class="cab"><img src="img/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <div class="carrusel" id="car">
-        <img src="img/1.jpg" alt="Somos Flores Montoya">
-        <img src="img/2.jpg" alt="En qué te ayudamos">
-        <img src="img/3.jpg" alt="Qué vas a ver en esta cuenta">
-        <img src="img/4.jpg" alt="Síguenos y no se te pasa ningún plazo">
-      </div>
-      <div class="puntos" id="puntos"><i class="on"></i><i></i><i></i><i></i></div>
-      <div class="texto" data-de="t2"></div>
-    </div>
-    <div class="lateral">
-      <h2>2.ª publicación: presentación</h2>
-      <p class="nota">Carrusel de 4 imágenes. Se desliza con el dedo, el ratón o el panel táctil.</p>
-      <h3>Texto</h3>
-<pre id="t2">Somos Flores Montoya, asesores y abogados en Garrucha desde hace más de 25 años. Ayudamos a autónomos, empresas y familias del Levante almeriense con lo fiscal, lo laboral, las transferencias y trámites de la DGT, las herencias, las compraventas y las subvenciones.
+    <h2>Texto de la 2.ª publicación (carrusel)</h2>
+<pre id="t2" class="editable" contenteditable="plaintext-only" spellcheck="true">Somos Flores Montoya, asesores y abogados en Garrucha desde hace más de 25 años. Ayudamos a autónomos, empresas y familias del Levante almeriense con lo fiscal, lo laboral, las transferencias y trámites de la DGT, las herencias, las compraventas y las subvenciones.
 
 Por aquí iremos compartiendo información útil y novedades del despacho.
 
@@ -99,29 +227,174 @@ Por aquí iremos compartiendo información útil y novedades del despacho.
 📍 C/ Valdivia 2, Garrucha
 
 #Garrucha #Vera #Mojacar #LevanteAlmeriense #Almeria #Asesoria #Abogados #Autonomos #TramitesDGT</pre>
-      <button class="copiar" data-from="t2">Copiar texto</button>
-      <h3>Puntos a confirmar</h3>
-      <ol>
-        <li>«Más de 25 años» (imagen 1 y texto).</li>
-        <li>«+1.000 clientes» (imagen 1).</li>
-      </ol>
+    <button class="copiar" data-from="t2">Copiar texto</button> <button class="copiar" data-restaurar="t2">Volver al original</button>
+
+    <h2>Texto de la 3.ª publicación (coche de segunda mano)</h2>
+<pre id="t3" class="editable" contenteditable="plaintext-only" spellcheck="true">¿Vas a comprar o vender un coche de segunda mano? Esto es lo que pide la DGT.
+
+🚗 El comprador tiene 30 días desde la firma del contrato para poner el coche a su nombre.
+📄 Hace falta la solicitud firmada por comprador y vendedor (o el contrato), el DNI o NIE, el Impuesto de Transmisiones pagado en la Junta y la tasa de la DGT.
+✅ El coche tiene que estar dado de alta, con el impuesto de circulación del año anterior pagado y sin multas pendientes.
+✍️ Si vendes, haz la notificación de venta: desde ese día, las multas dejan de ser cosa tuya.
+
+¿Prefieres no ir a Tráfico? Nos encargamos desde el despacho de Garrucha. Escríbenos o llama al 644 32 14 69.
+
+#TramitesDGT #TransferenciaDeVehiculos #CocheDeSegundaMano #Garrucha #Vera #Mojacar #Almeria</pre>
+    <button class="copiar" data-from="t3">Copiar texto</button> <button class="copiar" data-restaurar="t3">Volver al original</button>
+    <p style="font-size:13px;color:#3f4652">Datos comprobados el 16-12-2026 en la sede electrónica de la DGT (transferencias y notificación de venta). No se ponen importes de tasas porque pueden cambiar.</p>
+
+
+    <h2>4.ª publicación: reel animado “¿Autónomo o SL?”</h2>
+    <p>Vídeo de 19 segundos, sin persona a cámara. Se publica como reel y se le pone música desde Instagram. Pulsa la miniatura con el triángulo para verlo.</p>
+<pre id="t4" class="editable" contenteditable="plaintext-only" spellcheck="true">¿Me hago una SL? Es una de las preguntas que más nos hacen en el despacho.
+
+La respuesta depende de lo que ganas, no de lo que facturas.
+
+📈 Como autónomo pagas IRPF por tramos: cuanto más beneficio, más porcentaje.
+🏢 Una SL paga Impuesto de Sociedades. En 2026, las microempresas (menos de 1 millón de facturación) tributan al 19 % los primeros 50.000 € y al 21 % el resto.
+⚠️ Pero la SL tiene más gastos (constitución, contabilidad, cuentas anuales) y sacar el dinero de ella, como sueldo o dividendos, también tributa.
+
+Cada caso tiene sus números. Escríbenos “SL” por mensaje y los hacemos contigo, o llama al 644 32 14 69.
+
+#Autonomos #SociedadLimitada #ImpuestoDeSociedades #AsesoriaFiscal #Garrucha #Vera #Mojacar #Almeria</pre>
+    <button class="copiar" data-from="t4">Copiar texto</button> <button class="copiar" data-restaurar="t4">Volver al original</button>
+    <p class="nota-fuente">Tipos comprobados el 22-12-2026 (Ley 7/2024, disposición transitoria 44.ª de la Ley del Impuesto sobre Sociedades). No se dan porcentajes de IRPF porque dependen de cada caso.</p>
+
+    <h2>5.ª publicación: carrusel “¿La renta te sale a devolver?”</h2>
+<pre id="t5" class="editable" contenteditable="plaintext-only" spellcheck="true">¿La renta te sale a devolver? No es un regalo de Hacienda 👇
+
+Durante el año te retienen una parte de la nómina o de la pensión, o pagas a cuenta si eres autónomo. En la declaración se calcula lo que de verdad te tocaba pagar:
+✅ Si te retuvieron de más, te devuelven la diferencia.
+❌ Si te retuvieron de menos, pagas lo que falta.
+
+Y que salga a devolver no quiere decir que esté bien hecha: revisa el borrador antes de confirmarlo.
+
+¿Te la revisamos? Despacho en C/ Valdivia 2, Garrucha. 📞 644 32 14 69
+
+#Renta #DeclaracionDeLaRenta #IRPF #Hacienda #Garrucha #Vera #Mojacar #Almeria</pre>
+    <button class="copiar" data-from="t5">Copiar texto</button> <button class="copiar" data-restaurar="t5">Volver al original</button>
+
+    <h2>Historia test que acompaña al carrusel</h2>
+    <p>La primera se sube con la pegatina “Cuestionario” en el hueco libre (respuestas: Sí / No, correcta: No). La segunda, al día siguiente, junto con el carrusel. Pulsa para verlas en grande.</p>
+    <div class="historias">
+      <a href="img/h7_1.jpg" target="_blank"><img src="img/h7_1.jpg" alt="Historia test: pregunta"><span>Día 1: la pregunta</span></a>
+      <a href="img/h7_2.jpg" target="_blank"><img src="img/h7_2.jpg" alt="Historia test: respuesta"><span>Día 2: la respuesta</span></a>
     </div>
-  </section>
-</main>
+    <h2>6.ª publicación: carrusel “Tu cuota de autónomo en 2027”</h2>
+<pre id="t6" class="editable" contenteditable="plaintext-only" spellcheck="true">Ya es oficial: así queda la cuota de autónomos en 2027 👇
+
+📌 Se mantienen los mismos 15 tramos que en 2026. Pagas según tus rendimientos netos (ingresos menos gastos), no según lo que facturas.
+📈 Lo único que sube es la cotización del MEI, del 0,9 % al 1 %. La cuota más baja pasa de 205,88 € a 206,53 € al mes.
+🆕 La tarifa plana sigue en 80 € al mes el primer año para quien se da de alta por primera vez o lleva al menos dos años sin estarlo.
+
+¿Estás en el tramo que te corresponde? Lo revisamos contigo. 📞 644 32 14 69
+📍 C/ Valdivia 2, Garrucha
+
+#Autonomos #CuotaAutonomos #Autonomos2027 #TarifaPlana #AsesoriaFiscal #Garrucha #Vera #Mojacar #Almeria</pre>
+    <button class="copiar" data-from="t6">Copiar texto</button> <button class="copiar" data-restaurar="t6">Volver al original</button>
+    <p class="nota-fuente">Fuente: Real Decreto-ley 46/2026, de 15 de diciembre (BOE del 16-12-2026). Cuotas calculadas con la base mínima de cada tramo y un tipo del 31,60 %.</p>
+
+    <h2>7.ª publicación: reel “Salario mínimo 2027”</h2>
+    <p>Vídeo de 17 segundos con la cifra que cuenta de 1.221 a 1.286 €. Se le pone música desde Instagram.</p>
+<pre id="t7" class="editable" contenteditable="plaintext-only" spellcheck="true">El salario mínimo sube en 2027 💶
+
+📈 1.286 € al mes en 14 pagas, un 5,3 % más que en 2026 (65 € más al mes).
+🧾 Y si solo cobras el salario mínimo, desde enero tu nómina no lleva retención de IRPF.
+🏢 ¿Tienes empleados? Revisa las nóminas y los contratos antes de la primera nómina del año.
+
+Te llevamos las nóminas desde el despacho de Garrucha. Escríbenos “NÓMINAS” por mensaje o llama al 644 32 14 69.
+
+#SalarioMinimo #SMI2027 #Nominas #Laboral #AsesoriaLaboral #Garrucha #Vera #Mojacar #Almeria</pre>
+    <button class="copiar" data-from="t7">Copiar texto</button> <button class="copiar" data-restaurar="t7">Volver al original</button>
+    <p class="nota-fuente">Fuentes: Real Decreto 1013/2026 (BOE del 19-11-2026) y Real Decreto-ley 38/2026 (BOE del 18-11-2026), que sube la deducción del IRPF para que el salario mínimo no tribute.</p>
+
+    <h2>8.ª publicación: carrusel “Lo que toca presentar en enero”</h2>
+<pre id="t8" class="editable" contenteditable="plaintext-only" spellcheck="true">Enero llega con deberes con Hacienda 📅
+
+🗓️ Hasta el 20 de enero: retenciones del cuarto trimestre (modelos 111 y 115).
+🗓️ Hasta el lunes 1 de febrero: IVA del cuarto trimestre (303), pago a cuenta del IRPF (130 y 131), resumen anual del IVA (390) y resúmenes anuales de retenciones (190 y 180). Este año el plazo se alarga porque el 30 de enero cae en sábado.
+⚠️ Si domicilias el pago, el plazo termina unos días antes.
+
+¿Te los presentamos? 📞 644 32 14 69
+📍 C/ Valdivia 2, Garrucha
+
+#Autonomos #Empresas #IVA #Modelo303 #CalendarioFiscal #Garrucha #Vera #Mojacar #Almeria</pre>
+    <button class="copiar" data-from="t8">Copiar texto</button> <button class="copiar" data-restaurar="t8">Volver al original</button>
+    <p class="nota-fuente">Fechas comprobadas el 22-12-2026 en el calendario del contribuyente 2027 de la Agencia Tributaria.</p>
+
+    <h2>Historias de estos días</h2>
+    <p>Verifactu: el 23-12, la primera con la pegatina de “Encuesta” opcional. Feliz 2027: el 31-12.</p>
+    <div class="historias">
+      <a href="img/h8_1.jpg" target="_blank"><img src="img/h8_1.jpg" alt="Historia Verifactu 1"><span>Verifactu 1</span></a>
+      <a href="img/h8_2.jpg" target="_blank"><img src="img/h8_2.jpg" alt="Historia Verifactu 2"><span>Verifactu 2</span></a>
+      <a href="img/h9_1.jpg" target="_blank"><img src="img/h9_1.jpg" alt="Historia Feliz 2027"><span>Feliz 2027</span></a>
+    </div>
+    <p class="nota-fuente">Verifactu: Real Decreto-ley 43/2026 (BOE del 25-11-2026) lo lleva al 6 de octubre de 2028 para empresas y autónomos.</p>
+
+  </div>
+</div>
+<div class="visor" id="visor">
+  <img id="visorImg" src="img/bienvenida_f.jpg" alt="Diseño de bienvenida en grande">
+  <div class="barra-visor">
+    <button data-mover="-1">Anterior</button>
+    <span id="visorTxt"></span>
+    <button data-mover="1">Siguiente</button>
+    <button class="prin" id="visorUsar">Ver en el perfil</button>
+    <button id="visorCerrar">Cerrar</button>
+
+  </div>
+</div>
 <script>
   document.querySelectorAll('[data-de]').forEach(d => d.textContent = document.getElementById(d.dataset.de).innerText);
-  document.querySelectorAll('.pestanas button').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('.pestanas button').forEach(x => x.classList.toggle('activa', x === b));
-    document.querySelectorAll('.post').forEach(s => s.classList.toggle('activo', s.id === b.dataset.p));
+  document.querySelectorAll('.rejilla [data-post]').forEach(c => c.addEventListener('click', () => {
+    document.getElementById({p1:'m1',p2:'m2',p3:'m3',p4:'m4',p5:'m5',p6:'m6',p7:'m7',p8:'m8'}[c.dataset.post]).classList.add('abierto');
+    if (c.dataset.post === 'p4') document.getElementById('video4').play().catch(() => {});
+    if (c.dataset.post === 'p7') document.getElementById('video7').play().catch(() => {});
   }));
-  const car = document.getElementById('car'), ps = document.querySelectorAll('#puntos i');
-  car.addEventListener('scroll', () => { const i = Math.round(car.scrollLeft / car.clientWidth); ps.forEach((p, k) => p.classList.toggle('on', k === i)); });
-  document.querySelectorAll('.copiar').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-cerrar]').forEach(b => b.addEventListener('click', () => { b.closest('.modal').classList.remove('abierto'); document.getElementById('video4').pause(); document.getElementById('video7').pause(); }));
+  [['car','puntos'],['car3','puntos3'],['car5','puntos5'],['car6','puntos6'],['car8','puntos8']].forEach(([c,p]) => { const car = document.getElementById(c), ps = document.querySelectorAll('#'+p+' i'); car.addEventListener('scroll', () => { const i = Math.round(car.scrollLeft / car.clientWidth); ps.forEach((x, k) => x.classList.toggle('on', k === i)); }); });
+  document.querySelectorAll('.copiar[data-from]').forEach(b => b.addEventListener('click', () => {
     navigator.clipboard.writeText(document.getElementById(b.dataset.from).innerText).then(() => {
       const o = b.textContent; b.textContent = 'Copiado'; b.classList.add('ok');
       setTimeout(() => { b.textContent = o; b.classList.remove('ok'); }, 1400);
     });
   }));
+
+  const vers = [['f','A. Fondo del logo'],['e','B. Aro blanco'],['a','C. Aro amarillo'],['d','D. Sin aro'],['b','E. Con mar'],['c','F. Tipográfica']]; let vi = 0;
+  const visor = document.getElementById('visor');
+  function mostrar(i){ vi = (i+6)%6; document.getElementById('visorImg').src = 'img/bienvenida_'+vers[vi][0]+'.jpg'; document.getElementById('visorTxt').textContent = vers[vi][1]; visor.classList.add('abierto'); }
+  document.querySelectorAll('.versiones button').forEach((b,i) => b.addEventListener('click', () => mostrar(i)));
+  document.querySelectorAll('[data-mover]').forEach(b => b.addEventListener('click', () => mostrar(vi + Number(b.dataset.mover))));
+  document.getElementById('visorCerrar').addEventListener('click', () => visor.classList.remove('abierto'));
+  visor.addEventListener('click', e => { if (e.target === visor) visor.classList.remove('abierto'); });
+  document.addEventListener('keydown', e => { if (!visor.classList.contains('abierto')) return; if (e.key==='Escape') visor.classList.remove('abierto'); if (e.key==='ArrowRight') mostrar(vi+1); if (e.key==='ArrowLeft') mostrar(vi-1); });
+  document.getElementById('visorUsar').addEventListener('click', () => {
+    const b = document.querySelectorAll('.versiones button')[vi];
+    document.querySelectorAll('.versiones button').forEach(x => x.classList.toggle('activa', x === b));
+    const src = 'img/bienvenida_' + vers[vi][0] + '.jpg';
+    document.getElementById('miniatura1').src = src; document.getElementById('grande1').src = src;
+    visor.classList.remove('abierto');
+  });
+
+  const ORIG = {}, CLAVE = 'fm-textos-v1';
+  const guardado = JSON.parse(localStorage.getItem(CLAVE) || '{}');
+  document.querySelectorAll('pre.editable').forEach(pre => {
+    ORIG[pre.id] = pre.innerText;
+    if (guardado[pre.id]) pre.innerText = guardado[pre.id];
+    const pintar = () => document.querySelectorAll('[data-de="'+pre.id+'"]').forEach(d => d.textContent = pre.innerText);
+    pintar();
+    pre.addEventListener('input', () => { guardado[pre.id] = pre.innerText; localStorage.setItem(CLAVE, JSON.stringify(guardado)); pintar(); });
+  });
+  document.querySelectorAll('[data-restaurar]').forEach(b => b.addEventListener('click', () => {
+    const pre = document.getElementById(b.dataset.restaurar); pre.innerText = ORIG[pre.id];
+    delete guardado[pre.id]; localStorage.setItem(CLAVE, JSON.stringify(guardado));
+    document.querySelectorAll('[data-de="'+pre.id+'"]').forEach(d => d.textContent = pre.innerText);
+  }));
+  document.getElementById('descargar').addEventListener('click', () => {
+    const nombres = {t1:'1.ª publicación: bienvenida', t2:'2.ª publicación: presentación', t3:'3.ª publicación: coche de segunda mano', t4:'4.ª publicación: reel ¿Autónomo o SL?', t5:'5.ª publicación: carrusel de la renta', t6:'6.ª publicación: cuota de autónomos 2027', t7:'7.ª publicación: reel salario mínimo 2027', t8:'8.ª publicación: plazos de enero'};
+    const txt = Object.keys(nombres).map(k => '== ' + nombres[k] + ' ==\n\n' + document.getElementById(k).innerText).join('\n\n\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], {type:'text/plain;charset=utf-8'})); a.download = 'Textos_publicaciones_Flores_Montoya.txt'; a.click();
+  });
 </script>
 </body>
 </html>
