@@ -25,6 +25,8 @@
   .copiar.ok { background:var(--azul); color:#fff; }
 
   .movil { width:390px; max-width:100%; background:#fff; border:10px solid #1b1b1b; border-radius:44px; overflow:hidden; box-shadow:0 18px 40px rgba(0,0,0,.18); position:relative; }
+  /* proporción de móvil real: no se alarga; el perfil se desplaza por dentro */
+  .movil { height:min(844px, calc(100vh - 40px)); height:min(844px, calc(100dvh - 40px)); overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch; scrollbar-width:thin; }
   .barra { display:flex; justify-content:center; font-weight:700; font-size:16px; padding:14px 0 8px; }
   .cabecera { display:flex; align-items:center; gap:22px; padding:6px 16px 10px; }
   .cabecera img { width:86px; height:86px; border-radius:50%; }
@@ -2130,6 +2132,12 @@ Te ayudamos a recuperarlo. Escríbenos “IVA” o llama al 644 32 14 69.
 </div>
 <script>
   document.querySelectorAll('[data-de]').forEach(d => d.textContent = document.getElementById(d.dataset.de).innerText);
+  // las publicaciones se abren donde se está mirando dentro del móvil
+  (function(){ const mv = document.getElementById('movil');
+    new MutationObserver(ms => ms.forEach(m => { const el = m.target; if (!el.classList.contains('modal')) return;
+      if (el.classList.contains('abierto')) { el.style.top = mv.scrollTop + 'px'; el.style.bottom = 'auto'; el.style.height = mv.clientHeight + 'px'; mv.style.overflowY = 'hidden'; }
+      else if (!mv.querySelector('.modal.abierto')) { mv.style.overflowY = 'auto'; } }))
+    .observe(mv, { subtree:true, attributes:true, attributeFilter:['class'] }); })();
   // pantalla completa que se ajusta a la pantalla (en iPhone usa el reproductor del sistema)
   function completa(v){ if (v.requestFullscreen) v.requestFullscreen(); else if (v.webkitRequestFullscreen) v.webkitRequestFullscreen(); else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); v.play(); }
   document.addEventListener('click', e => { const b = e.target.closest('.btn-completa'); if (b) completa(b.previousElementSibling.tagName === 'VIDEO' ? b.previousElementSibling : b.parentNode.querySelector('video')); });
