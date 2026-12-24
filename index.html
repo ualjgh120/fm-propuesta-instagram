@@ -50,6 +50,10 @@
   .rejilla .vacio { cursor:default; }
   .rejilla .reel::after { content:""; position:absolute; top:8px; right:8px; border-style:solid; border-width:8px 0 8px 13px; border-color:transparent transparent transparent #fff; filter:drop-shadow(0 0 2px rgba(0,0,0,.5)); }
   .modal video { width:100%; aspect-ratio:4/5; object-fit:cover; display:block; background:#000; }
+  /* pantalla completa: el reel entero (9:16), ajustado a cualquier pantalla */
+  .modal video:fullscreen, .modal video:-webkit-full-screen { width:100vw !important; height:100vh !important; max-width:none; aspect-ratio:auto !important; object-fit:contain !important; background:#000; }
+  .modal video::backdrop { background:#000; }
+  .btn-completa { display:block; margin:6px 12px 0; font:inherit; font-size:13px; font-weight:700; background:#16304f; color:#fff; border:0; border-radius:6px; padding:7px 10px; cursor:pointer; }
   .historias { display:flex; gap:12px; flex-wrap:wrap; }
   .historias a { display:block; width:150px; }
   .historias img { width:150px; border-radius:8px; display:block; box-shadow:0 4px 14px rgba(0,0,0,.15); }
@@ -200,7 +204,7 @@
     <div class="modal" id="m86">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video86" src="publicaciones/2027-10-28_Reel_IVA_Impagado/reel.mp4" poster="publicaciones/2027-10-28_Reel_IVA_Impagado/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video86" src="publicaciones/2027-10-28_Reel_IVA_Impagado/reel.mp4" poster="publicaciones/2027-10-28_Reel_IVA_Impagado/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t86"></span></div>
     </div>
     <div class="modal" id="m85">
@@ -213,7 +217,7 @@
     <div class="modal" id="m84">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video84" src="publicaciones/2027-10-21_Reel_Trimestre_Tarde/reel.mp4" poster="publicaciones/2027-10-21_Reel_Trimestre_Tarde/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video84" src="publicaciones/2027-10-21_Reel_Trimestre_Tarde/reel.mp4" poster="publicaciones/2027-10-21_Reel_Trimestre_Tarde/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t84"></span></div>
     </div>
     <div class="modal" id="m83">
@@ -226,7 +230,7 @@
     <div class="modal" id="m82">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video82" src="publicaciones/2027-10-14_Reel_Paga_Tarde/reel.mp4" poster="publicaciones/2027-10-14_Reel_Paga_Tarde/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video82" src="publicaciones/2027-10-14_Reel_Paga_Tarde/reel.mp4" poster="publicaciones/2027-10-14_Reel_Paga_Tarde/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t82"></span></div>
     </div>
     <div class="modal" id="m81">
@@ -239,7 +243,7 @@
     <div class="modal" id="m80">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video80" src="publicaciones/2027-10-07_Reel_Horas_Extra/reel.mp4" poster="publicaciones/2027-10-07_Reel_Horas_Extra/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video80" src="publicaciones/2027-10-07_Reel_Horas_Extra/reel.mp4" poster="publicaciones/2027-10-07_Reel_Horas_Extra/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t80"></span></div>
     </div>
     <div class="modal" id="m79">
@@ -252,7 +256,7 @@
     <div class="modal" id="m78">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video78" src="publicaciones/2027-09-30_Reel_Alquiler_Cinco_Anos/reel.mp4" poster="publicaciones/2027-09-30_Reel_Alquiler_Cinco_Anos/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video78" src="publicaciones/2027-09-30_Reel_Alquiler_Cinco_Anos/reel.mp4" poster="publicaciones/2027-09-30_Reel_Alquiler_Cinco_Anos/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t78"></span></div>
     </div>
     <div class="modal" id="m77">
@@ -265,7 +269,7 @@
     <div class="modal" id="m76">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video76" src="publicaciones/2027-09-23_Reel_Paro_Autonomo/reel.mp4" poster="publicaciones/2027-09-23_Reel_Paro_Autonomo/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video76" src="publicaciones/2027-09-23_Reel_Paro_Autonomo/reel.mp4" poster="publicaciones/2027-09-23_Reel_Paro_Autonomo/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t76"></span></div>
     </div>
     <div class="modal" id="m75">
@@ -278,7 +282,7 @@
     <div class="modal" id="m74">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video74" src="publicaciones/2027-09-16_Reel_Indemnizacion_Despido/reel.mp4" poster="publicaciones/2027-09-16_Reel_Indemnizacion_Despido/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video74" src="publicaciones/2027-09-16_Reel_Indemnizacion_Despido/reel.mp4" poster="publicaciones/2027-09-16_Reel_Indemnizacion_Despido/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t74"></span></div>
     </div>
     <div class="modal" id="m73">
@@ -291,7 +295,7 @@
     <div class="modal" id="m72">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video72" src="publicaciones/2027-09-09_Reel_Sin_Testamento/reel.mp4" poster="publicaciones/2027-09-09_Reel_Sin_Testamento/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video72" src="publicaciones/2027-09-09_Reel_Sin_Testamento/reel.mp4" poster="publicaciones/2027-09-09_Reel_Sin_Testamento/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t72"></span></div>
     </div>
     <div class="modal" id="m71">
@@ -304,7 +308,7 @@
     <div class="modal" id="m70">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video70" src="publicaciones/2027-09-02_Reel_Becas/reel.mp4" poster="publicaciones/2027-09-02_Reel_Becas/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video70" src="publicaciones/2027-09-02_Reel_Becas/reel.mp4" poster="publicaciones/2027-09-02_Reel_Becas/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t70"></span></div>
     </div>
     <div class="modal" id="m69">
@@ -317,7 +321,7 @@
     <div class="modal" id="m68">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video68" src="publicaciones/2027-08-26_Reel_Negociar_Antes/reel.mp4" poster="publicaciones/2027-08-26_Reel_Negociar_Antes/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video68" src="publicaciones/2027-08-26_Reel_Negociar_Antes/reel.mp4" poster="publicaciones/2027-08-26_Reel_Negociar_Antes/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t68"></span></div>
     </div>
     <div class="modal" id="m67">
@@ -330,7 +334,7 @@
     <div class="modal" id="m66">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video66" src="publicaciones/2027-08-19_Reel_Bizum/reel.mp4" poster="publicaciones/2027-08-19_Reel_Bizum/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video66" src="publicaciones/2027-08-19_Reel_Bizum/reel.mp4" poster="publicaciones/2027-08-19_Reel_Bizum/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t66"></span></div>
     </div>
     <div class="modal" id="m65">
@@ -343,7 +347,7 @@
     <div class="modal" id="m64">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video64" src="publicaciones/2027-08-12_Reel_Accidente/reel.mp4" poster="publicaciones/2027-08-12_Reel_Accidente/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video64" src="publicaciones/2027-08-12_Reel_Accidente/reel.mp4" poster="publicaciones/2027-08-12_Reel_Accidente/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t64"></span></div>
     </div>
     <div class="modal" id="m63">
@@ -356,7 +360,7 @@
     <div class="modal" id="m62">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video62" src="publicaciones/2027-08-05_Reel_Autonomo_Temporada/reel.mp4" poster="publicaciones/2027-08-05_Reel_Autonomo_Temporada/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video62" src="publicaciones/2027-08-05_Reel_Autonomo_Temporada/reel.mp4" poster="publicaciones/2027-08-05_Reel_Autonomo_Temporada/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t62"></span></div>
     </div>
     <div class="modal" id="m61">
@@ -369,7 +373,7 @@
     <div class="modal" id="m60">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video60" src="publicaciones/2027-07-29_Reel_Alquiler_Verano/reel.mp4" poster="publicaciones/2027-07-29_Reel_Alquiler_Verano/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video60" src="publicaciones/2027-07-29_Reel_Alquiler_Verano/reel.mp4" poster="publicaciones/2027-07-29_Reel_Alquiler_Verano/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t60"></span></div>
     </div>
     <div class="modal" id="m59">
@@ -382,7 +386,7 @@
     <div class="modal" id="m58">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video58" src="publicaciones/2027-07-22_Reel_Cambiar_Cuota/reel.mp4" poster="publicaciones/2027-07-22_Reel_Cambiar_Cuota/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video58" src="publicaciones/2027-07-22_Reel_Cambiar_Cuota/reel.mp4" poster="publicaciones/2027-07-22_Reel_Cambiar_Cuota/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t58"></span></div>
     </div>
     <div class="modal" id="m57">
@@ -395,7 +399,7 @@
     <div class="modal" id="m56">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video56" src="publicaciones/2027-07-15_Reel_Dias_Sin_Notificaciones/reel.mp4" poster="publicaciones/2027-07-15_Reel_Dias_Sin_Notificaciones/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video56" src="publicaciones/2027-07-15_Reel_Dias_Sin_Notificaciones/reel.mp4" poster="publicaciones/2027-07-15_Reel_Dias_Sin_Notificaciones/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t56"></span></div>
     </div>
     <div class="modal" id="m55">
@@ -408,7 +412,7 @@
     <div class="modal" id="m54">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video54" src="publicaciones/2027-07-08_Reel_Vacaciones/reel.mp4" poster="publicaciones/2027-07-08_Reel_Vacaciones/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video54" src="publicaciones/2027-07-08_Reel_Vacaciones/reel.mp4" poster="publicaciones/2027-07-08_Reel_Vacaciones/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t54"></span></div>
     </div>
     <div class="modal" id="m53">
@@ -421,13 +425,13 @@
     <div class="modal" id="m52">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video52" src="publicaciones/2027-07-01_Reel_Alta_Verano/reel.mp4" poster="publicaciones/2027-07-01_Reel_Alta_Verano/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video52" src="publicaciones/2027-07-01_Reel_Alta_Verano/reel.mp4" poster="publicaciones/2027-07-01_Reel_Alta_Verano/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t52"></span></div>
     </div>
     <div class="modal" id="m51">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video51" src="publicaciones/2027-02-11_Reel_Deduccion_Inquilinos/reel.mp4" poster="publicaciones/2027-02-11_Reel_Deduccion_Inquilinos/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video51" src="publicaciones/2027-02-11_Reel_Deduccion_Inquilinos/reel.mp4" poster="publicaciones/2027-02-11_Reel_Deduccion_Inquilinos/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t51"></span></div>
     </div>
     <div class="modal" id="m50">
@@ -440,7 +444,7 @@
     <div class="modal" id="m49">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video49" src="publicaciones/2027-06-24_Reel_Domiciliar/reel.mp4" poster="publicaciones/2027-06-24_Reel_Domiciliar/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video49" src="publicaciones/2027-06-24_Reel_Domiciliar/reel.mp4" poster="publicaciones/2027-06-24_Reel_Domiciliar/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t49"></span></div>
     </div>
     <div class="modal" id="m48">
@@ -453,7 +457,7 @@
     <div class="modal" id="m47">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video47" src="publicaciones/2027-06-17_Reel_Pension_Extranjero/reel.mp4" poster="publicaciones/2027-06-17_Reel_Pension_Extranjero/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video47" src="publicaciones/2027-06-17_Reel_Pension_Extranjero/reel.mp4" poster="publicaciones/2027-06-17_Reel_Pension_Extranjero/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t47"></span></div>
     </div>
     <div class="modal" id="m46">
@@ -466,7 +470,7 @@
     <div class="modal" id="m45">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video45" src="publicaciones/2027-06-10_Reel_Carta_Hacienda/reel.mp4" poster="publicaciones/2027-06-10_Reel_Carta_Hacienda/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video45" src="publicaciones/2027-06-10_Reel_Carta_Hacienda/reel.mp4" poster="publicaciones/2027-06-10_Reel_Carta_Hacienda/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t45"></span></div>
     </div>
     <div class="modal" id="m44">
@@ -493,7 +497,7 @@
     <div class="modal" id="m39">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video39" src="publicaciones/2027-05-20_Reel_Donativos/reel.mp4" poster="publicaciones/2027-05-20_Reel_Donativos/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video39" src="publicaciones/2027-05-20_Reel_Donativos/reel.mp4" poster="publicaciones/2027-05-20_Reel_Donativos/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t39"></span></div>
     </div>
     <div class="modal" id="m38">
@@ -506,19 +510,19 @@
     <div class="modal" id="m37">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video37" src="publicaciones/2027-05-13_Reel_Hipoteca_2013/reel.mp4" poster="publicaciones/2027-05-13_Reel_Hipoteca_2013/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video37" src="publicaciones/2027-05-13_Reel_Hipoteca_2013/reel.mp4" poster="publicaciones/2027-05-13_Reel_Hipoteca_2013/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t37"></span></div>
     </div>
     <div class="modal" id="m43">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video43" src="publicaciones/2027-06-03_Reel_Cuatro_Semanas/reel.mp4" poster="publicaciones/2027-06-03_Reel_Cuatro_Semanas/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video43" src="publicaciones/2027-06-03_Reel_Cuatro_Semanas/reel.mp4" poster="publicaciones/2027-06-03_Reel_Cuatro_Semanas/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t43"></span></div>
     </div>
     <div class="modal" id="m41">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video41" src="publicaciones/2027-05-27_Reel_Borrador/reel.mp4" poster="publicaciones/2027-05-27_Reel_Borrador/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video41" src="publicaciones/2027-05-27_Reel_Borrador/reel.mp4" poster="publicaciones/2027-05-27_Reel_Borrador/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t41"></span></div>
     </div>
     <div class="modal" id="m36">
@@ -531,7 +535,7 @@
     <div class="modal" id="m35">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video35" src="publicaciones/2027-05-06_Reel_Plan_Pensiones/reel.mp4" poster="publicaciones/2027-05-06_Reel_Plan_Pensiones/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video35" src="publicaciones/2027-05-06_Reel_Plan_Pensiones/reel.mp4" poster="publicaciones/2027-05-06_Reel_Plan_Pensiones/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t35"></span></div>
     </div>
     <div class="modal" id="m34">
@@ -544,7 +548,7 @@
     <div class="modal" id="m33">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video33" src="publicaciones/2027-04-29_Reel_Cita_Telefono/reel.mp4" poster="publicaciones/2027-04-29_Reel_Cita_Telefono/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video33" src="publicaciones/2027-04-29_Reel_Cita_Telefono/reel.mp4" poster="publicaciones/2027-04-29_Reel_Cita_Telefono/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t33"></span></div>
     </div>
     <div class="modal" id="m32">
@@ -557,7 +561,7 @@
     <div class="modal" id="m31">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video31" src="publicaciones/2027-04-22_Reel_Rectificar_Renta/reel.mp4" poster="publicaciones/2027-04-22_Reel_Rectificar_Renta/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video31" src="publicaciones/2027-04-22_Reel_Rectificar_Renta/reel.mp4" poster="publicaciones/2027-04-22_Reel_Rectificar_Renta/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t31"></span></div>
     </div>
     <div class="modal" id="m30">
@@ -570,7 +574,7 @@
     <div class="modal" id="m29">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video29" src="publicaciones/2027-04-15_Reel_Estafas_Hacienda/reel.mp4" poster="publicaciones/2027-04-15_Reel_Estafas_Hacienda/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video29" src="publicaciones/2027-04-15_Reel_Estafas_Hacienda/reel.mp4" poster="publicaciones/2027-04-15_Reel_Estafas_Hacienda/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t29"></span></div>
     </div>
     <div class="modal" id="m28">
@@ -583,19 +587,19 @@
     <div class="modal" id="m27">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video27" src="publicaciones/2027-04-08_Reel_Devolucion_Renta/reel.mp4" poster="publicaciones/2027-04-08_Reel_Devolucion_Renta/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video27" src="publicaciones/2027-04-08_Reel_Devolucion_Renta/reel.mp4" poster="publicaciones/2027-04-08_Reel_Devolucion_Renta/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t27"></span></div>
     </div>
     <div class="modal" id="m26">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video26" src="publicaciones/2027-04-01_Reel_Calendario_Renta/reel.mp4" poster="publicaciones/2027-04-01_Reel_Calendario_Renta/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video26" src="publicaciones/2027-04-01_Reel_Calendario_Renta/reel.mp4" poster="publicaciones/2027-04-01_Reel_Calendario_Renta/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t26"></span></div>
     </div>
     <div class="modal" id="m25">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video25" src="publicaciones/2027-03-24_Reel_Multas/reel.mp4" poster="publicaciones/2027-03-24_Reel_Multas/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video25" src="publicaciones/2027-03-24_Reel_Multas/reel.mp4" poster="publicaciones/2027-03-24_Reel_Multas/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t25"></span></div>
     </div>
     <div class="modal" id="m24">
@@ -615,7 +619,7 @@
     <div class="modal" id="m22">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video22" src="publicaciones/2027-03-11_Reel_Guardar_Facturas/reel.mp4" poster="publicaciones/2027-03-11_Reel_Guardar_Facturas/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video22" src="publicaciones/2027-03-11_Reel_Guardar_Facturas/reel.mp4" poster="publicaciones/2027-03-11_Reel_Guardar_Facturas/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t22"></span></div>
     </div>
     <div class="modal" id="m21">
@@ -635,13 +639,13 @@
     <div class="modal" id="m19">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video19" src="publicaciones/2027-03-18_Reel_Paro_Renta/reel.mp4" poster="publicaciones/2027-03-18_Reel_Paro_Renta/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video19" src="publicaciones/2027-03-18_Reel_Paro_Renta/reel.mp4" poster="publicaciones/2027-03-18_Reel_Paro_Renta/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t19"></span></div>
     </div>
     <div class="modal" id="m18">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video18" src="publicaciones/2027-03-04_Reel_Apartar_IVA/reel.mp4" poster="publicaciones/2027-03-04_Reel_Apartar_IVA/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video18" src="publicaciones/2027-03-04_Reel_Apartar_IVA/reel.mp4" poster="publicaciones/2027-03-04_Reel_Apartar_IVA/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t18"></span></div>
     </div>
     <div class="modal" id="m17">
@@ -661,7 +665,7 @@
     <div class="modal" id="m15">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video15" class="vid" src="publicaciones/2027-02-04_Reel_Bar_100000/reel.mp4" poster="publicaciones/2027-02-04_Reel_Bar_100000/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video15" class="vid" src="publicaciones/2027-02-04_Reel_Bar_100000/reel.mp4" poster="publicaciones/2027-02-04_Reel_Bar_100000/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t15"></span></div>
     </div>
     <div class="modal" id="m14">
@@ -674,19 +678,19 @@
     <div class="modal" id="m13">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video13" class="vid" src="publicaciones/2027-01-28_Reel_Pacto_Socios/reel.mp4" poster="publicaciones/2027-01-28_Reel_Pacto_Socios/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video13" class="vid" src="publicaciones/2027-01-28_Reel_Pacto_Socios/reel.mp4" poster="publicaciones/2027-01-28_Reel_Pacto_Socios/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t13"></span></div>
     </div>
     <div class="modal" id="m12">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video12" class="vid" src="publicaciones/2027-01-21_Reel_Coche/reel.mp4" poster="publicaciones/2027-01-21_Reel_Coche/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video12" class="vid" src="publicaciones/2027-01-21_Reel_Coche/reel.mp4" poster="publicaciones/2027-01-21_Reel_Coche/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t12"></span></div>
     </div>
     <div class="modal" id="m11">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video11" src="publicaciones/2027-01-14_Reel_IRPF_Tramos/reel.mp4" poster="publicaciones/2027-01-14_Reel_IRPF_Tramos/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video11" src="publicaciones/2027-01-14_Reel_IRPF_Tramos/reel.mp4" poster="publicaciones/2027-01-14_Reel_IRPF_Tramos/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t11"></span></div>
     </div>
     <div class="modal" id="m10">
@@ -713,7 +717,7 @@
     <div class="modal" id="m7">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video7" src="publicaciones/2026-12-30_Reel_Salario_Minimo_2027/reel.mp4" poster="publicaciones/2026-12-30_Reel_Salario_Minimo_2027/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video7" src="publicaciones/2026-12-30_Reel_Salario_Minimo_2027/reel.mp4" poster="publicaciones/2026-12-30_Reel_Salario_Minimo_2027/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t7"></span></div>
     </div>
     <div class="modal" id="m6">
@@ -733,7 +737,7 @@
     <div class="modal" id="m4">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video4" src="publicaciones/2027-01-07_Reel_Autonomo_o_SL/reel.mp4" poster="publicaciones/2027-01-07_Reel_Autonomo_o_SL/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <video id="video4" src="publicaciones/2027-01-07_Reel_Autonomo_o_SL/reel.mp4" poster="publicaciones/2027-01-07_Reel_Autonomo_o_SL/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t4"></span></div>
     </div>
     <div class="modal" id="m1">
@@ -2126,6 +2130,10 @@ Te ayudamos a recuperarlo. Escríbenos “IVA” o llama al 644 32 14 69.
 </div>
 <script>
   document.querySelectorAll('[data-de]').forEach(d => d.textContent = document.getElementById(d.dataset.de).innerText);
+  // pantalla completa que se ajusta a la pantalla (en iPhone usa el reproductor del sistema)
+  function completa(v){ if (v.requestFullscreen) v.requestFullscreen(); else if (v.webkitRequestFullscreen) v.webkitRequestFullscreen(); else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); v.play(); }
+  document.addEventListener('click', e => { const b = e.target.closest('.btn-completa'); if (b) completa(b.previousElementSibling.tagName === 'VIDEO' ? b.previousElementSibling : b.parentNode.querySelector('video')); });
+  document.addEventListener('click', e => { const a = e.target.closest('a[data-voz]'); if (!a) return; e.preventDefault(); const v = a.closest('.modal').querySelector('video'); v.src = a.getAttribute('href'); v.muted = !a.dataset.voz.startsWith('voz'); v.currentTime = 0; v.play(); a.parentNode.querySelectorAll('a').forEach(x => x.style.background = '#2a5183'); a.style.background = '#16304f'; });
   document.querySelectorAll('.rejilla [data-post]').forEach(c => c.addEventListener('click', () => {
     const m = document.getElementById('m' + c.dataset.post.slice(1)); m.classList.add('abierto'); const v = m.querySelector('video'); if (v) v.play().catch(() => {});
   }));
