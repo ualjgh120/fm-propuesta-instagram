@@ -837,7 +837,7 @@
     <p>Vista del perfil con las 95 primeras publicaciones (carruseles de 4 imágenes como máximo) y las historias. Pulsa cada miniatura para abrirla; el carrusel se desliza. Los reels se ven en formato 4:5, igual que en el feed de Instagram; cuando alguien los abre en la pestaña de Reels ocupan toda la pantalla.</p>
     <p class="enlaces-doc" style="margin:0 0 10px"><a href="https://ualjgh120.github.io/fm-calendario/" target="_blank" rel="noopener" style="color:#2A5183;font-weight:600">Calendario de publicaciones</a> &nbsp;|&nbsp; <a href="calendario.html" style="color:#2A5183;font-weight:600">Plan por meses</a> &nbsp;|&nbsp; <a href="inspiracion.html" style="color:#2A5183;font-weight:600">Inspiración y temas</a></p>
     <div class="estado">Ya publicado en Instagram: la bienvenida (17-12) y el carrusel de presentación (24-12). El resto son borradores pendientes del visto bueno del despacho.</div>
-    <div class="aviso-editar"><b>Los textos se pueden cambiar:</b> haz clic dentro de cualquier texto y escribe. El móvil se actualiza al momento y los cambios se guardan en este navegador. <button class="copiar" id="descargar">Descargar todos los textos</button></div>
+    <div class="aviso-editar"><b>Los textos se pueden cambiar:</b> haz clic dentro de cualquier texto y escribe. El móvil se actualiza al momento y los cambios los ven todos los que abren el enlace, también el despacho. <button class="copiar" id="descargar">Descargar todos los textos</button></div>
 
     <h2>Calendario propuesto (revisado el 24-12-2026)</h2>
     <p>Ordenado según las novedades que acaban de salir en el BOE y los plazos de Hacienda de enero.</p>
@@ -2381,11 +2381,51 @@ Conviene que quede por escrito quién juega y cuánto, para cobrarlo como cotitu
     if (guardado[pre.id]) pre.innerText = guardado[pre.id];
     const pintar = () => document.querySelectorAll('[data-de="'+pre.id+'"]').forEach(d => d.textContent = pre.innerText);
     pintar();
-    pre.addEventListener('input', () => { guardado[pre.id] = pre.innerText; localStorage.setItem(CLAVE, JSON.stringify(guardado)); pintar(); });
+    pre.addEventListener('input', () => { guardado[pre.id] = pre.innerText; localStorage.setItem(CLAVE, JSON.stringify(guardado)); pintar(); subir(pre.id, pre.innerText); });
   });
+  // ---- textos compartidos: lo que cambie uno lo ven todos (misma base de datos y código que el calendario) ----
+  const SB = 'https://cakalqxbcoupdfiofear.supabase.co/rest/v1/rpc/', SBK = 'sb_publishable_xhbwKyaRAeSmxHIPLujEog_lgRS22et';
+  const COD = localStorage.getItem('fm-cal-k') || '';
+  const QUIEN = localStorage.getItem('fm-cal-quien') || (location.pathname.includes('despacho') ? 'Despacho' : 'Redes');
+  const estadoSync = document.createElement('div'); estadoSync.className = 'estado-sync';
+  estadoSync.style.cssText = 'margin-top:6px;font-size:13px;color:#5b6779';
+  document.querySelector('.aviso-editar').appendChild(estadoSync);
+  const rpcT = (fn, body) => fetch(SB + fn, { method:'POST', headers:{ apikey:SBK, 'Content-Type':'application/json' }, body:JSON.stringify(Object.assign({ codigo:COD }, body)) })
+    .then(r => r.ok ? r.text().then(t => t ? JSON.parse(t) : null) : r.text().then(t => { throw new Error(t); }));
+  const esperas = {};
+  function subir(id, texto) {
+    if (!COD) return;
+    clearTimeout(esperas[id]);
+    esperas[id] = setTimeout(() => rpcT('tex_guardar', { p_clave:id, p_texto:texto, quien:QUIEN })
+      .then(() => estadoSync.textContent = 'Guardado para todos (' + QUIEN + ').')
+      .catch(() => estadoSync.textContent = 'No se ha podido guardar para todos; sigue guardado en este navegador.'), 1200);
+  }
+  const fechaCorta = d => new Date(d).toLocaleString('es-ES', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' });
+  function bajar() {
+    if (!COD) { estadoSync.textContent = 'Para que tus cambios los vea todo el mundo, abre una vez en este navegador el enlace del calendario que te pasaron.'; return; }
+    rpcT('tex_leer', {}).then(filas => {
+      const remotos = {}; (filas || []).forEach(f => remotos[f.clave] = f);
+      document.querySelectorAll('pre.editable').forEach(pre => {
+        if (document.activeElement === pre) return;            // no pisar lo que se está escribiendo
+        const f = remotos[pre.id], nuevo = f ? f.texto : ORIG[pre.id];
+        if (pre.innerText !== nuevo) {
+          pre.innerText = nuevo;
+          if (f) guardado[pre.id] = nuevo; else delete guardado[pre.id];
+          document.querySelectorAll('[data-de="'+pre.id+'"]').forEach(d => d.textContent = nuevo);
+        }
+        let marca = pre.nextElementSibling && pre.nextElementSibling.classList.contains('quien-cambio') ? pre.nextElementSibling : null;
+        if (f) { if (!marca) { marca = document.createElement('div'); marca.className = 'quien-cambio'; marca.style.cssText = 'font-size:12px;color:#2A5183;margin:4px 0'; pre.after(marca); }
+                 marca.textContent = 'Cambiado por ' + (f.por || '?') + ' el ' + fechaCorta(f.actualizado); }
+        else if (marca) marca.remove();
+      });
+      localStorage.setItem(CLAVE, JSON.stringify(guardado));
+      estadoSync.textContent = 'Los cambios se ven en todos los navegadores (' + Object.keys(remotos).length + ' textos cambiados).';
+    }).catch(() => estadoSync.textContent = 'Sin conexión con los textos compartidos; lo que cambies se guarda en este navegador.');
+  }
+  bajar(); setInterval(bajar, 20000);
   document.querySelectorAll('[data-restaurar]').forEach(b => b.addEventListener('click', () => {
     const pre = document.getElementById(b.dataset.restaurar); pre.innerText = ORIG[pre.id];
-    delete guardado[pre.id]; localStorage.setItem(CLAVE, JSON.stringify(guardado));
+    delete guardado[pre.id]; localStorage.setItem(CLAVE, JSON.stringify(guardado)); if (COD) rpcT('tex_guardar', { p_clave:pre.id, p_texto:null, quien:QUIEN }).then(bajar);
     document.querySelectorAll('[data-de="'+pre.id+'"]').forEach(d => d.textContent = pre.innerText);
   }));
   document.getElementById('descargar').addEventListener('click', () => {
