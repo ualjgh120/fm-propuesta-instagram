@@ -91,6 +91,7 @@
   .descargas button { font:inherit; font-size:13px; font-weight:700; background:#ffc928; color:#16304f; border:0; border-radius:8px; padding:8px 12px; margin:0 6px 6px 0; cursor:pointer; }
   .descargas button.sec { background:#eef2f7; }
   .descargas small { display:block; font-size:12px; color:#5b6779; min-height:15px; }
+  .historias .bajar-h { display:block; margin-top:4px; font:inherit; font-size:12px; font-weight:700; background:#ffc928; color:#16304f; border:0; border-radius:6px; padding:5px 8px; cursor:pointer; width:100%; }
 </style>
 </head>
 <body>
@@ -2487,6 +2488,25 @@ Conviene que quede por escrito quién juega y cuánto, para cobrarlo como cotitu
     }
     caja.insertAdjacentHTML('beforeend', '<small>Se descarga al tamaño exacto de Instagram y se copia el texto de la publicación.</small>');
     pie.after(caja);
+  });
+
+  // ---- historias: botón de descarga debajo de cada una ----
+  document.querySelectorAll('.historias a').forEach(a => {
+    const url = a.getAttribute('href'), partes = url.split('?')[0].split('/'), carpeta = partes[partes.length - 2], archivo = partes[partes.length - 1];
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'bajar-h'; b.textContent = 'Descargar';
+    const aviso = document.createElement('small'); aviso.style.cssText = 'display:block;font-size:11px;color:#5b6779;min-height:13px';
+    b.onclick = async ev => {
+      ev.preventDefault(); ev.stopPropagation();
+      const k = url;
+      try {
+        if (!listos[k]) { aviso.textContent = 'Preparando…'; listos[k] = await prepara([url], [carpeta + '_' + archivo]); }
+        const files = listos[k];
+        if (esMovil && navigator.canShare && navigator.canShare({ files })) {
+          try { await navigator.share({ files }); aviso.textContent = 'Listo.'; } catch (e) { aviso.textContent = e.name === 'AbortError' ? '' : 'Toca otra vez para guardarla.'; }
+        } else { const l = document.createElement('a'); l.href = URL.createObjectURL(files[0]); l.download = files[0].name; document.body.appendChild(l); l.click(); l.remove(); aviso.textContent = 'En Descargas.'; }
+      } catch (e) { aviso.textContent = 'No se ha podido descargar.'; }
+    };
+    const caja = document.createElement('div'); caja.style.width = '150px'; a.before(caja); caja.append(a, b, aviso);
   });
 </script>
 </body>
